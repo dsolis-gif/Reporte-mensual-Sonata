@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Actinver · Sonata · Avance Junio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --azul:#314566;--azul-mid:#3D567E;--azul-bright:#4A6A9C;
+  --gold:#C9A867;--gold-light:#D4B87A;--gold-xlight:#E2CE9E;
+  --gold-glow:rgba(201,168,103,0.22);--gold-dim:rgba(201,168,103,0.50);
+  --bg-0:#03060D;--bg-1:#060C18;--bg-2:#0A1222;--bg-3:#0F1A30;
+  --g-subtle:rgba(255,255,255,0.038);--g-card:rgba(255,255,255,0.058);
+  --g-raised:rgba(255,255,255,0.078);
+  --g-gold:rgba(201,168,103,0.065);
+  --b-subtle:rgba(255,255,255,0.055);--b-card:rgba(255,255,255,0.078);
+  --b-gold:rgba(201,168,103,0.160);
+  --green:#3DD68C;--red:#FF6B6B;--amber:#F5A623;
+  --t1:#F2EEE8;--t2:rgba(242,238,232,0.58);
+  --t3:rgba(242,238,232,0.62);--t4:rgba(242,238,232,0.22);
+  --f1:12px;--f2:13px;--f3:15px;--f4:22px;--f5:42px;
+  --r1:6px;--r2:10px;--r3:16px;
+  --sp1:8px;--sp2:16px;--sp3:24px;--sp4:32px;
+  --shadow-card:0 1px 3px rgba(0,0,0,0.4),0 8px 24px rgba(0,0,0,0.25);
+}
+html,body{background:var(--bg-0);color:var(--t1);font-family:"Open Sans",sans-serif;font-size:var(--f2);line-height:1.5;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 90% 60% at 8% -8%,rgba(201,168,103,0.07) 0%,transparent 50%),radial-gradient(ellipse 60% 50% at 92% 4%,rgba(74,106,156,0.08) 0%,transparent 48%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:var(--sp4) var(--sp3) 60px}
+
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp2);margin-bottom:var(--sp4);padding-bottom:var(--sp3);border-bottom:0.5px solid var(--b-subtle)}
+.top-eyebrow{font-size:10px;font-weight:700;font-family:"Poppins",sans-serif;color:var(--t3);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:6px}
+.top-title{font-family:"Poppins",sans-serif;font-size:30px;font-weight:600;letter-spacing:-0.5px}
+.top-title em{color:var(--gold);font-style:normal}
+.top-date{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--t3);text-align:right}
+
+.sec-label{font-family:"Poppins",sans-serif;font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.8px;margin:var(--sp4) 0 var(--sp2)}
+.sec-label:first-of-type{margin-top:0}
+
+/* HERO */
+.hero-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp2)}
+.hg-card{background:var(--g-card);border:0.5px solid var(--b-card);border-radius:var(--r2);padding:var(--sp3);box-shadow:var(--shadow-card);position:relative;overflow:hidden}
+.hg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,168,103,0.1))}
+.hg-eye{font-size:9px;font-weight:700;font-family:"Poppins",sans-serif;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.hg-num{font-family:"Poppins",sans-serif;font-size:34px;font-weight:400;color:var(--t1);line-height:1;letter-spacing:-1px;margin-bottom:9px}
+.hg-num.gold{color:var(--gold-light)}
+.hg-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.hgt{display:inline-flex;align-items:center;border-radius:20px;padding:3px 9px;font-size:9px;font-weight:700;font-family:"Poppins",sans-serif;white-space:nowrap}
+.hgt.plus{background:rgba(74,106,156,0.16);color:#9DB8D6;border:0.5px solid rgba(74,106,156,0.32)}
+.hgt.prime{background:rgba(201,168,103,0.10);color:var(--gold);border:0.5px solid rgba(201,168,103,0.26)}
+.hg-sub{font-size:10px;color:var(--t3);font-family:"Poppins",sans-serif;margin-top:2px}
+
+/* WEEKLY DOT CHART */
+.panel{background:var(--g-card);border:0.5px solid var(--b-card);border-radius:var(--r3);box-shadow:var(--shadow-card);padding:var(--sp3)}
+.panel-hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--sp3);flex-wrap:wrap;gap:8px}
+.panel-title{font-family:"Poppins",sans-serif;font-size:var(--f1);font-weight:700;color:var(--t1);text-transform:uppercase;letter-spacing:1.8px}
+.panel-tag{font-size:10px;color:var(--t3);font-family:"Poppins",sans-serif}
+.legend{display:flex;gap:14px;align-items:center}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:10px;font-family:"Poppins",sans-serif;color:var(--t3)}
+.leg-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* HIGHLIGHT CARDS */
+.hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp2)}
+.hl-card{background:var(--g-card);border:0.5px solid var(--b-card);border-radius:var(--r3);padding:var(--sp3);box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.hl-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(201,168,103,0.1))}
+.hl-card.amber::before{background:linear-gradient(90deg,var(--amber),rgba(245,166,35,0.1))}
+.hl-eyebrow{font-size:9px;font-weight:700;font-family:"Poppins",sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:1.6px}
+.hl-card.amber .hl-eyebrow{color:var(--amber)}
+.hl-headline{font-size:13px;font-weight:600;color:var(--t1);line-height:1.55;font-family:"Poppins",sans-serif}
+.hl-body{font-size:11.5px;color:var(--t2);line-height:1.65}
+
+.adv-list{display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:0.5px solid var(--b-subtle)}
+.adv-row{display:flex;align-items:center;gap:10px}
+.adv-name{font-size:10px;font-family:"Poppins",sans-serif;color:var(--t2);width:150px;flex-shrink:0}
+.adv-bar-track{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,0.05);overflow:hidden}
+.adv-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.adv-val{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;color:var(--t3);width:54px;text-align:right;flex-shrink:0}
+.adv-pct{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--gold-light);width:42px;text-align:right;flex-shrink:0}
+
+
+.foot-note{margin-top:var(--sp4);padding-top:var(--sp3);border-top:0.5px solid var(--b-subtle);font-size:10px;color:var(--t4);font-family:"Poppins",sans-serif;text-align:center}
+
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:repeat(2,1fr)}
+  .hl-grid{grid-template-columns:1fr}
+}
+
+@media print{
+  @page{size:A4 landscape;margin:12mm 14mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  html,body{background:#03060D!important;color:#F2EEE8!important;font-size:11px!important}
+  body::before{display:none!important}
+  .wrap{max-width:100%!important;padding:0!important}
+  .hg-card{background:#0A1222!important;border:0.5px solid rgba(255,255,255,0.12)!important;padding:14px!important;break-inside:avoid!important}
+  .hg-card::before{background:linear-gradient(90deg,#C9A867,rgba(201,168,103,0.1))!important}
+  .hg-num{font-size:26px!important}
+  .hgt.plus{background:rgba(74,106,156,0.30)!important;color:#9DB8D6!important;border:0.5px solid rgba(74,106,156,0.5)!important}
+  .hgt.prime{background:rgba(201,168,103,0.20)!important;color:#C9A867!important;border:0.5px solid rgba(201,168,103,0.45)!important}
+  .panel{background:#0A1222!important;border:0.5px solid rgba(255,255,255,0.12)!important;padding:16px!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .hl-card{background:#0A1222!important;border:0.5px solid rgba(255,255,255,0.12)!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .hl-card::before{background:linear-gradient(90deg,#C9A867,rgba(201,168,103,0.1))!important}
+  .hl-card.amber::before{background:linear-gradient(90deg,#F5A623,rgba(245,166,35,0.1))!important}
+  .adv-bar-track{background:rgba(255,255,255,0.10)!important}
+  .adv-bar-fill{background:linear-gradient(90deg,#C9A867,#D4B87A)!important}
+  .adv-list{border-top:0.5px solid rgba(255,255,255,0.10)!important}
+  .top{border-bottom:0.5px solid rgba(255,255,255,0.10)!important}
+  .foot-note{border-top:0.5px solid rgba(255,255,255,0.10)!important;color:rgba(242,238,232,0.35)!important}
+  .hg-eye,.top-eyebrow,.panel-tag,.hg-sub,.adv-name,.leg-item{color:rgba(242,238,232,0.6)!important}
+  .hl-eyebrow{color:#C9A867!important}
+  .hl-card.amber .hl-eyebrow{color:#F5A623!important}
+  .hl-body{color:rgba(242,238,232,0.65)!important}
+  .adv-val{color:rgba(242,238,232,0.65)!important}
+  .adv-pct{color:#D4B87A!important}
+  .top-title em{color:#C9A867!important}
+  .sec-label{color:#C9A867!important}
+  .hg-num.gold{color:#D4B87A!important}
+  .panel-title{color:#F2EEE8!important}
+  svg line{stroke:rgba(255,255,255,0.15)!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div>
+      <div class="top-eyebrow">Club Actinver · Piloto</div>
+      <div class="top-title">Sonata <em>· Avance Junio 2026</em></div>
+    </div>
+    <div class="top-date">Corte al 30·jun·2026</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="sec-label">Resultados del Mes</div>
+  <div class="hero-grid">
+    <div class="hg-card">
+      <div class="hg-eye">Miembros Cobrados</div>
+      <div class="hg-num">54</div>
+      <div class="hg-tags">
+        <span class="hgt plus">Plus 21 · 38.9%</span>
+        <span class="hgt prime">Prime 33 · 61.1%</span>
+      </div>
+    </div>
+    <div class="hg-card">
+      <div class="hg-eye">Ingresos Cobro Membresía</div>
+      <div class="hg-num gold">$146,400</div>
+      <div class="hg-tags">
+        <span class="hgt plus">Plus $50,700</span>
+        <span class="hgt prime">Prime $95,700</span>
+      </div>
+    </div>
+    <div class="hg-card">
+      <div class="hg-eye">Conversión · Base Invitada</div>
+      <div class="hg-num">15.5<span style="font-size:16px;font-weight:400">%</span></div>
+      <div class="hg-sub">18 cobrados / 116 con correo de invitación</div>
+    </div>
+    <div class="hg-card">
+      <div class="hg-eye">Conversión · Fuera de Invitación</div>
+      <div class="hg-num">94.7<span style="font-size:16px;font-weight:400">%</span></div>
+      <div class="hg-sub">36 cobrados / 38 sin correo de invitación</div>
+    </div>
+    <div class="hg-card">
+      <div class="hg-eye">Clientes Nuevos</div>
+      <div class="hg-num">7</div>
+      <div class="hg-sub">13.0% de los cobrados del mes</div>
+    </div>
+  </div>
+
+  <!-- WEEKLY DOT CHART -->
+  <div class="sec-label">Comportamiento Semanal de Cobros · Junio</div>
+  <div class="panel">
+    <div class="panel-hd">
+      <div>
+        <div class="panel-title">Mezcla Plus / Prime por Semana</div>
+        <div class="panel-tag">Semana Lunes–Domingo · % de cobros Plus vs Prime</div>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#4A6A9C"></span>Plus</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#C9A867"></span>Prime</span>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 1080 400" style="width:100%;height:auto;display:block">
+      <!-- gridlines: 100% stacked scale 0-100 -->
+      <line x1="60" y1="40" x2="1040" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="60" y1="100" x2="1040" y2="100" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="60" y1="160" x2="1040" y2="160" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <!--
+        Histograma de volumen absoluto · Total 54 membresías
+        Sem1=30 (Plus=5, Prime=25), Sem2=5 (Plus=0, Prime=5),
+        Sem3=1 (Plus=1, Prime=0), Sem4=9 (Plus=8, Prime=1), Sem5=9 (Plus=7, Prime=2)
+        Escala: max=30 → área útil y: 40–280 = 240px → 1 unidad = 8px
+        Plus (azul) base; Prime (gold) encima.
+      -->
+      <line x1="60" y1="40"  x2="1040" y2="40"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="60" y1="120" x2="1040" y2="120" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="60" y1="200" x2="1040" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="60" y1="280" x2="1040" y2="280" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+      <text x="34" y="44"  text-anchor="end" fill="rgba(242,238,232,0.4)" font-family="JetBrains Mono, monospace" font-size="10">30</text>
+      <text x="34" y="124" text-anchor="end" fill="rgba(242,238,232,0.4)" font-family="JetBrains Mono, monospace" font-size="10">20</text>
+      <text x="34" y="204" text-anchor="end" fill="rgba(242,238,232,0.4)" font-family="JetBrains Mono, monospace" font-size="10">10</text>
+      <text x="34" y="284" text-anchor="end" fill="rgba(242,238,232,0.4)" font-family="JetBrains Mono, monospace" font-size="10">0</text>
+
+      <!-- Sem 1: Plus=5 (40px) y=240–280, Prime=25 (200px) y=40–240, total=30 -->
+      <g>
+        <rect x="75" y="240" width="70" height="40"  rx="3" fill="#4A6A9C"/>
+        <rect x="75" y="40"  width="70" height="200" rx="3" fill="#C9A867"/>
+        <text x="110" y="148" text-anchor="middle" fill="#0A1222" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">83%</text>
+        <text x="110" y="264" text-anchor="middle" fill="#F2EEE8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">17%</text>
+        <text x="110" y="28"  text-anchor="middle" fill="rgba(242,238,232,0.75)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">30</text>
+      </g>
+
+      <!-- Sem 2: Plus=0, Prime=5 (40px) y=240–280 -->
+      <g>
+        <rect x="300" y="240" width="70" height="40" rx="3" fill="#C9A867"/>
+        <text x="335" y="264" text-anchor="middle" fill="#0A1222" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">100%</text>
+        <text x="335" y="228" text-anchor="middle" fill="rgba(242,238,232,0.75)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">5</text>
+      </g>
+
+      <!-- Sem 3: Plus=1 (8px) y=272–280, Prime=0 -->
+      <g>
+        <rect x="525" y="272" width="70" height="8" rx="3" fill="#4A6A9C"/>
+        <text x="560" y="260" text-anchor="middle" fill="rgba(242,238,232,0.75)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">1</text>
+      </g>
+
+      <!-- Sem 4: Plus=8 (64px) y=208–272, Prime=1 (8px) y=200–208, total=9 -->
+      <g>
+        <rect x="750" y="208" width="70" height="64" rx="3" fill="#4A6A9C"/>
+        <rect x="750" y="200" width="70" height="8"  rx="3" fill="#C9A867"/>
+        <text x="785" y="244" text-anchor="middle" fill="#F2EEE8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">89%</text>
+        <text x="785" y="188" text-anchor="middle" fill="rgba(242,238,232,0.75)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">9</text>
+      </g>
+
+      <!-- Sem 5: Plus=7 (56px) y=208–264, Prime=2 (16px) y=192–208, total=9 -->
+      <g>
+        <rect x="975" y="208" width="70" height="56" rx="3" fill="#4A6A9C"/>
+        <rect x="975" y="192" width="70" height="16" rx="3" fill="#C9A867"/>
+        <text x="1010" y="242" text-anchor="middle" fill="#F2EEE8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">78%</text>
+        <text x="1010" y="180" text-anchor="middle" fill="rgba(242,238,232,0.75)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">9</text>
+      </g>
+
+      <!-- week labels -->
+      <g font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="rgba(242,238,232,0.58)" text-anchor="middle">
+        <text x="110" y="306">Sem 1</text>
+        <text x="335" y="306">Sem 2</text>
+        <text x="560" y="306">Sem 3</text>
+        <text x="785" y="306">Sem 4</text>
+        <text x="1010" y="306">Sem 5</text>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(242,238,232,0.35)" text-anchor="middle">
+        <text x="110" y="320">1&#8211;7 jun</text>
+        <text x="335" y="320">8&#8211;14 jun</text>
+        <text x="560" y="320">15&#8211;21 jun</text>
+        <text x="785" y="320">22&#8211;28 jun</text>
+        <text x="1010" y="320">29&#8211;30 jun*</text>
+      </g>
+    </svg>
+    <div class="panel-tag" style="margin-top:6px">*Semana 5 sólo incluye 29&#8211;30 jun. Número sobre cada barra = cobros de la semana · % dentro = mezcla Plus/Prime.</div>
+  </div>
+
+  <!-- HIGHLIGHT CARDS -->
+  <div class="sec-label">Puntos Clave</div>
+  <div class="hl-grid">
+
+    <div class="hl-card">
+      <div class="hl-eyebrow">Tracción del Equipo</div>
+      <div class="hl-headline">El equipo de Sonata mostró buena tracción en junio, con 54 membresías y 87 puntos, logrando el 311% de la meta de la oficina.</div>
+      <div class="adv-list">
+        <div class="adv-row">
+          <div class="adv-name">Jessica Morales</div>
+          <div class="adv-bar-track"><div class="adv-bar-fill" style="width:100%"></div></div>
+          <div class="adv-val">20 mbrx</div>
+          <div class="adv-pct">514%</div>
+        </div>
+        <div class="adv-row">
+          <div class="adv-name">Alejandra Vila</div>
+          <div class="adv-bar-track"><div class="adv-bar-fill" style="width:70%"></div></div>
+          <div class="adv-val">14 mbrx</div>
+          <div class="adv-pct">300%</div>
+        </div>
+        <div class="adv-row">
+          <div class="adv-name">Alejandra Sánchez</div>
+          <div class="adv-bar-track"><div class="adv-bar-fill" style="width:60%"></div></div>
+          <div class="adv-val">12 mbrx</div>
+          <div class="adv-pct">286%</div>
+        </div>
+        <div class="adv-row">
+          <div class="adv-name">Carlo Domínguez</div>
+          <div class="adv-bar-track"><div class="adv-bar-fill" style="width:40%"></div></div>
+          <div class="adv-val">8 mbrx</div>
+          <div class="adv-pct">143%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hl-card amber">
+      <div class="hl-eyebrow">Hallazgo · Esquema de Compensación</div>
+      <div class="hl-headline">38.9% de las membresías fueron Plus (21 de 54), con mayor concentración en las últimas semanas.</div>
+      <div class="hl-body">Si el esquema actual premia membresías Plus, parte de ese volumen podría estar reflejando una transición que ocurre de forma natural, sin gestión comercial detrás.</div>
+    </div>
+
+    <div class="hl-card">
+      <div class="hl-eyebrow">Oportunidad Comercial</div>
+      <div class="hl-headline">La membresía puede funcionar como mecanismo de entrada para impulsar la contratación de otros productos Actinver.</div>
+      <div class="hl-body">El onboarding y el acompañamiento que trae consigo la membresía abren un punto de contacto natural para ofrecer productos adicionales (créditos, seguros, PPR, captación) a una base de clientes ya comprometida. Aún no observamos cross-sell activo en la base cobrada de junio, por lo que lo planteamos como hipótesis a validar en los próximos meses.</div>
+    </div>
+
+    <div class="hl-card">
+      <div class="hl-eyebrow">Panorama Pendiente</div>
+      <div class="hl-headline">Aún estamos esperando a que madure más la base de miembros para tener un panorama general de su ciclo de vida.</div>
+      <div class="hl-body">Con solo unas semanas de antigüedad para la mayoría de los cobros de junio, es pronto para medir activación de beneficios, uso recurrente o cross-sell con solidez estadística. Buscamos revisar este punto en los próximos cortes mensuales, conforme la base gane historia.</div>
+    </div>
+
+  </div>
+
+  <div class="foot-note">Club Actinver · Sonata — Fuente: BASE Laboratorio Sonata · Corte 30 jun 2026</div>
+
+</div>
+</body>
+</html>
